@@ -1,0 +1,19 @@
+name: MCRW-NetheriteMobs
+version: '${project.version}'
+main: ru.mcrealworld.netheritemobs.NetheriteMobsPlugin
+api-version: '26.3'
+authors: [Roman, MCRealWorld]
+website: https://mcrealworld.ru
+description: Native random netherite armor and weapon generation for mobs
+
+commands:
+  netheritemobs:
+    description: Управление плагином MCRW-NetheriteMobs
+    usage: /<command> <spawn|reload|info>
+    aliases: [nmobs, nm]
+    permission: mcrw.netheritemobs.admin
+
+permissions:
+  mcrw.netheritemobs.admin:
+    description: Полный доступ к командам MCRW-NetheriteMobs
+    default: op
