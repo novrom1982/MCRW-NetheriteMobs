@@ -21,6 +21,7 @@ import ru.mcrealworld.netheritemobs.config.LangManager;
 import ru.mcrealworld.netheritemobs.model.EquipmentSlotRule;
 import ru.mcrealworld.netheritemobs.model.MobProfile;
 import ru.mcrealworld.netheritemobs.model.ParticleAuraConfig;
+import org.bukkit.Particle;
 
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
@@ -162,19 +163,29 @@ public final class MobEliteService {
 
     private void startParticleAura(LivingEntity entity, ParticleAuraConfig aura) {
         long interval = Math.max(1L, aura.intervalTicks());
+        Particle particle = aura.particle();
+        Object data = (particle.getDataType() == Float.class) ? 1.0f : null;
+
+        if (particle.getDataType() != Void.class && data == null) {
+            plugin.getLogger().warning("Particle " + particle.name() + " requires unsupported data type "
+                    + particle.getDataType().getSimpleName() + ", skipping aura.");
+            return;
+        }
+
         entity.getScheduler().runAtFixedRate(plugin, task -> {
             if (!entity.isValid() || entity.isDead()) {
                 task.cancel();
                 return;
             }
             entity.getWorld().spawnParticle(
-                    aura.particle(),
+                    particle,
                     entity.getLocation().add(0.0, 1.0, 0.0),
                     aura.count(),
                     aura.radiusXz(),
                     aura.radiusY(),
                     aura.radiusXz(),
-                    0.02
+                    0.02,
+                    data
             );
         }, null, interval, interval);
     }
