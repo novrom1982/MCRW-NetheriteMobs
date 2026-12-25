@@ -1,0 +1,35 @@
+enabled: true
+entity-type: VINDICATOR
+spawn-chance: 50.0
+worlds:
+  - world
+  - oopsland
+
+# Переопределяем причины спавна только для поборника (только рейды)
+spawn-reasons:
+  - RAID
+
+# Дополнительное условие: заменяем только тех поборников, которым игра выдала зачарованный железный топор (волна/рейд 5)
+conditions:
+  require-enchanted-mainhand: IRON_AXE
+
+custom-name: ""
+show-name-always: false
+
+attributes:
+  health: 24.0
+  damage: 5.0
+  armor: 4.0
+  movement-speed: 0.35
+  knockback-resistance: 0.2
+  follow-range: 32.0
+
+equipment:
+  mainhand:
+    chance: 100.0
+    enchant-chance: 25.0
+    items:
+      - { material: NETHERITE_AXE, pool: axe, weight: 100 }
+
+drop:
+  single-item-chance: 12.0
