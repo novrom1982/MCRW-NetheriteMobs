@@ -1,0 +1,17 @@
+prefix: "<dark_gray>[<gradient:#ff5555:#aa0000><bold>NetheriteMobs</bold></gradient>]</dark_gray> "
+
+commands:
+  no-permission: "<red>У вас недостаточно прав для выполнения этой команды.</red>"
+  player-only: "<red>Эту команду можно выполнить только от имени игрока, либо укажите целевого игрока.</red>"
+  player-not-found: "<red>Игрок <white><player></white> не найден в сети.</red>"
+  profile-not-found: "<red>Профиль моба <white><profile></white> не найден в config.yml.</red>"
+  reloaded: "<green>Конфигурация и локализация успешно перезагружены!</green>"
+  spawned: "<green>Элитный моб профиля <gold><profile></gold> призван рядом с <white><target></white>.</green>"
+  artifact-announce: "<gold>⚡ Игрок <white><player></white> выбил легендарный артефакт: <item><gold>!</gold>"
+  usage:
+    - "<gold>Команды MCRW-NetheriteMobs:</gold>"
+    - "<yellow>/nmobs spawn <профиль> [игрок]</yellow> <gray>- призвать элитного моба</gray>"
+    - "<yellow>/nmobs reload</yellow> <gray>- перезагрузить конфиг и языки</gray>"
+    - "<yellow>/nmobs info</yellow> <gray>- показать активные профили и шансы</gray>"
+  info-header: "<gold>Загруженные профили (<count>):</gold>"
+  info-line: "<gray>• <white><profile></white> (<entity>) — шанс спавна: <yellow><chance>%</yellow></gray>"
