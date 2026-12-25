@@ -1,0 +1,17 @@
+prefix: "<dark_gray>[<gradient:#ff5555:#aa0000><bold>NetheriteMobs</bold></gradient>]</dark_gray> "
+
+commands:
+  no-permission: "<red>You do not have permission to execute this command.</red>"
+  player-only: "<red>This command can only be executed by a player, or specify a target player.</red>"
+  player-not-found: "<red>Player <white><player></white> is not online.</red>"
+  profile-not-found: "<red>Mob profile <white><profile></white> was not found in config.yml.</red>"
+  reloaded: "<green>Configuration and language files reloaded successfully!</green>"
+  spawned: "<green>Elite mob of profile <gold><profile></gold> spawned near <white><target></white>.</green>"
+  artifact-announce: "<gold>⚡ Player <white><player></white> obtained a legendary artifact: <item><gold>!</gold>"
+  usage:
+    - "<gold>MCRW-NetheriteMobs Commands:</gold>"
+    - "<yellow>/nmobs spawn <profile> [player]</yellow> <gray>- spawn an elite mob</gray>"
+    - "<yellow>/nmobs reload</yellow> <gray>- reload config and locales</gray>"
+    - "<yellow>/nmobs info</yellow> <gray>- show loaded profiles and chances</gray>"
+  info-header: "<gold>Loaded profiles (<count>):</gold>"
+  info-line: "<gray>• <white><profile></white> () — spawn chance: <yellow><chance>%</yellow></gray>"
