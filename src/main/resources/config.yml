@@ -1,0 +1,164 @@
+# Язык плагина (ru_RU или en_US)
+language: ru_RU
+
+settings:
+  # Выводить в консоль информацию о каждом заспавненном элитном мобе (для проверки и настройки)
+  log-spawns: true
+
+  # Глобальный список причин спавна (может быть переопределён в файле конкретного моба)
+  allowed-spawn-reasons:
+    - NATURAL
+    - REINFORCEMENTS
+    - VILLAGE_INVASION
+    - PATROL
+    - JOCKEY
+    - CHUNK_GEN
+
+  # Прочность вещей на живом мобе (в % от максимальной)
+  spawn-durability-percent:
+    min: 65.0
+    max: 90.0
+
+  # Прочность выпадающих трофеев при смерти моба (в % от максимальной, как в старом конфиге)
+  drop-durability-percent:
+    min: 5.0
+    max: 20.0
+
+  # Бонус к шансу дропа за каждый уровень зачарования Добыча (Looting) у убийцы (в %)
+  looting-bonus-per-level: 1.5
+
+  # Множитель опыта при убийстве элитного моба
+  exp-multiplier: 3.0
+
+# Режим сверх-чар (Special Loot): редкий шанс спавна моба с чарами 5-8 уровня и строго без Починки
+special-loot:
+  enabled: true
+  # Шанс (в %) среди уже заспавнившихся элитных мобов (5.0% от 5% = 0.25% от всех мобов)
+  chance: 5.0
+  # Шанс выпадения одного сверхзачарованного предмета при убийстве такого моба (в %)
+  drop-chance: 35.0
+  # Диапазон уровней сверх-чар (применяется ко всем чарам из пула, у которых max > 1)
+  min-level: 5
+  max-level: 8
+  # Визуальное свечение для моба со сверх-чарами (пусто или NONE - выкл, LIGHT_PURPLE / GOLD / AQUA)
+  glow-color: LIGHT_PURPLE
+  # Зачарования, которые НИКОГДА не попадут на вещи (ни в обычном, ни в special-loot режиме)
+  excluded-enchants:
+    - mending
+
+# Пулы случайных совместимых зачарований по категориям предметов
+enchantment-pools:
+  helmet:
+    min-enchants: 1
+    max-enchants: 3
+    enchants:
+      protection: { min: 2, max: 4, weight: 40 }
+      fire_protection: { min: 2, max: 4, weight: 20 }
+      projectile_protection: { min: 2, max: 4, weight: 15 }
+      blast_protection: { min: 2, max: 4, weight: 15 }
+      thorns: { min: 1, max: 3, weight: 20 }
+      respiration: { min: 1, max: 3, weight: 25 }
+      aqua_affinity: { min: 1, max: 1, weight: 20 }
+      unbreaking: { min: 1, max: 3, weight: 35 }
+
+  chestplate:
+    min-enchants: 1
+    max-enchants: 3
+    enchants:
+      protection: { min: 2, max: 4, weight: 45 }
+      fire_protection: { min: 2, max: 4, weight: 20 }
+      projectile_protection: { min: 2, max: 4, weight: 15 }
+      blast_protection: { min: 2, max: 4, weight: 15 }
+      thorns: { min: 1, max: 3, weight: 25 }
+      unbreaking: { min: 1, max: 3, weight: 35 }
+
+  leggings:
+    min-enchants: 1
+    max-enchants: 3
+    enchants:
+      protection: { min: 2, max: 4, weight: 40 }
+      fire_protection: { min: 2, max: 4, weight: 20 }
+      thorns: { min: 1, max: 3, weight: 20 }
+      swift_sneak: { min: 1, max: 3, weight: 25 }
+      unbreaking: { min: 1, max: 3, weight: 35 }
+
+  boots:
+    min-enchants: 1
+    max-enchants: 4
+    enchants:
+      protection: { min: 2, max: 4, weight: 40 }
+      feather_falling: { min: 2, max: 4, weight: 35 }
+      depth_strider: { min: 1, max: 3, weight: 25 }
+      soul_speed: { min: 1, max: 3, weight: 20 }
+      thorns: { min: 1, max: 3, weight: 15 }
+      unbreaking: { min: 1, max: 3, weight: 35 }
+
+  sword:
+    min-enchants: 1
+    max-enchants: 4
+    enchants:
+      sharpness: { min: 2, max: 5, weight: 50 }
+      smite: { min: 2, max: 5, weight: 15 }
+      bane_of_arthropods: { min: 2, max: 5, weight: 10 }
+      fire_aspect: { min: 1, max: 2, weight: 25 }
+      looting: { min: 1, max: 3, weight: 20 }
+      sweeping_edge: { min: 1, max: 3, weight: 25 }
+      knockback: { min: 1, max: 2, weight: 15 }
+      unbreaking: { min: 1, max: 3, weight: 35 }
+
+  spear:
+    min-enchants: 1
+    max-enchants: 3
+    enchants:
+      sharpness: { min: 2, max: 5, weight: 45 }
+      lunge: { min: 1, max: 3, weight: 40 }
+      fire_aspect: { min: 1, max: 2, weight: 20 }
+      looting: { min: 1, max: 3, weight: 20 }
+      unbreaking: { min: 1, max: 3, weight: 35 }
+
+  axe:
+    min-enchants: 1
+    max-enchants: 3
+    enchants:
+      sharpness: { min: 2, max: 5, weight: 45 }
+      efficiency: { min: 2, max: 5, weight: 35 }
+      fortune: { min: 1, max: 3, weight: 15 }
+      silk_touch: { min: 1, max: 1, weight: 10 }
+      unbreaking: { min: 1, max: 3, weight: 35 }
+
+  shovel:
+    min-enchants: 1
+    max-enchants: 3
+    enchants:
+      efficiency: { min: 2, max: 5, weight: 50 }
+      fortune: { min: 1, max: 3, weight: 20 }
+      silk_touch: { min: 1, max: 1, weight: 15 }
+      unbreaking: { min: 1, max: 3, weight: 35 }
+
+  bow:
+    min-enchants: 1
+    max-enchants: 3
+    enchants:
+      power: { min: 2, max: 5, weight: 50 }
+      flame: { min: 1, max: 1, weight: 25 }
+      punch: { min: 1, max: 2, weight: 25 }
+      infinity: { min: 1, max: 1, weight: 15 }
+      unbreaking: { min: 1, max: 3, weight: 35 }
+
+  trident:
+    min-enchants: 1
+    max-enchants: 3
+    enchants:
+      impaling: { min: 2, max: 5, weight: 45 }
+      loyalty: { min: 1, max: 3, weight: 35 }
+      channeling: { min: 1, max: 1, weight: 20 }
+      riptide: { min: 1, max: 3, weight: 15 }
+      unbreaking: { min: 1, max: 3, weight: 35 }
+
+  fishing_rod:
+    min-enchants: 1
+    max-enchants: 2
+    enchants:
+      luck_of_the_sea: { min: 1, max: 3, weight: 45 }
+      lure: { min: 1, max: 3, weight: 45 }
+      unbreaking: { min: 1, max: 3, weight: 35 }
