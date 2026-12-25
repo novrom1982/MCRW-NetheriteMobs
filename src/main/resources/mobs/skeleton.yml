@@ -1,0 +1,47 @@
+enabled: true
+entity-type: SKELETON
+spawn-chance: 5.0
+worlds:
+  - world
+  - oopsland
+
+custom-name: ""
+show-name-always: false
+
+attributes:
+  health: 20.0
+  damage: 4.0
+  armor: 2.0
+  movement-speed: 0.25
+  knockback-resistance: 0.1
+  follow-range: 32.0
+
+equipment:
+  helmet:
+    chance: 100.0
+    enchant-chance: 30.0
+    items:
+      - { material: NETHERITE_HELMET, pool: helmet, weight: 100 }
+  chestplate:
+    chance: 100.0
+    enchant-chance: 30.0
+    items:
+      - { material: NETHERITE_CHESTPLATE, pool: chestplate, weight: 100 }
+  leggings:
+    chance: 100.0
+    enchant-chance: 30.0
+    items:
+      - { material: NETHERITE_LEGGINGS, pool: leggings, weight: 100 }
+  boots:
+    chance: 100.0
+    enchant-chance: 30.0
+    items:
+      - { material: NETHERITE_BOOTS, pool: boots, weight: 100 }
+  mainhand:
+    chance: 100.0
+    enchant-chance: 30.0
+    items:
+      - { material: BOW, pool: bow, weight: 100 }
+
+drop:
+  single-item-chance: 8.5
