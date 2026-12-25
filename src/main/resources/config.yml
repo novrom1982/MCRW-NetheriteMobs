@@ -46,7 +46,6 @@ special-loot:
     radius-y: 0.9
     particles:
       - WITCH
-      - DRAGON_BREATH
       - ENCHANT
       - SOUL_FIRE_FLAME
       - END_ROD
