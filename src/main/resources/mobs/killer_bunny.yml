@@ -1,0 +1,20 @@
+enabled: true
+entity-type: RABBIT
+spawn-chance: 2.0
+worlds:
+  - world
+  - oopsland
+  - world_heaven
+
+rabbit-type: THE_KILLER_BUNNY
+custom-name: ""
+show-name-always: false
+
+attributes:
+  health: 10.0
+  damage: 8.0
+  movement-speed: 0.40
+  follow-range: 24.0
+
+drop:
+  single-item-chance: 0.0
