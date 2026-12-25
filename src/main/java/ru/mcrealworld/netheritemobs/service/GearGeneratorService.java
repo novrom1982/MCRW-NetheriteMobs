@@ -4,8 +4,10 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ArmorMeta;
 import org.bukkit.inventory.meta.Damageable;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.trim.ArmorTrim;
 import ru.mcrealworld.netheritemobs.config.ConfigManager;
 import ru.mcrealworld.netheritemobs.config.LangManager;
 import ru.mcrealworld.netheritemobs.model.*;
@@ -26,6 +28,10 @@ public final class GearGeneratorService {
     }
 
     public ItemStack generateSlotItem(EquipmentSlotRule rule, boolean specialLoot) {
+        return generateSlotItem(rule, specialLoot, null);
+    }
+
+    public ItemStack generateSlotItem(EquipmentSlotRule rule, boolean specialLoot, ArmorTrim sharedTrim) {
         if (rule == null || rule.isEmpty()) {
             return null;
         }
@@ -50,9 +56,35 @@ public final class GearGeneratorService {
             }
         }
 
+        applyArmorTrim(item, sharedTrim, specialLoot);
         return item;
     }
 
+    public ArmorTrim createRandomArmorTrim() {
+        if (!config.isArmorTrimsEnabled() || config.getTrimPatterns().isEmpty() || config.getTrimMaterials().isEmpty()) {
+            return null;
+        }
+        ThreadLocalRandom random = ThreadLocalRandom.current();
+        var pattern = config.getTrimPatterns().get(random.nextInt(config.getTrimPatterns().size()));
+        var material = config.getTrimMaterials().get(random.nextInt(config.getTrimMaterials().size()));
+        return new ArmorTrim(material, pattern);
+    }
+
+    public void applyArmorTrim(ItemStack item, ArmorTrim sharedTrim, boolean specialLoot) {
+        if (!config.isArmorTrimsEnabled()) return;
+        ItemMeta meta = item.getItemMeta();
+        if (!(meta instanceof ArmorMeta armorMeta)) return;
+
+        ThreadLocalRandom random = ThreadLocalRandom.current();
+        double chance = specialLoot ? config.getArmorTrimSpecialChance() : config.getArmorTrimChance();
+        if (random.nextDouble(100.0) >= chance) return;
+
+        ArmorTrim trim = (sharedTrim != null) ? sharedTrim : createRandomArmorTrim();
+        if (trim != null) {
+            armorMeta.setTrim(trim);
+            item.setItemMeta(armorMeta);
+        }
+    }
     public ItemStack prepareTrophyDrop(ItemStack wornItem) {
         ItemStack trophy = wornItem.clone();
         applyRemainingDurabilityPercent(trophy, config.getDropDurabilityMin(), config.getDropDurabilityMax(), ThreadLocalRandom.current());

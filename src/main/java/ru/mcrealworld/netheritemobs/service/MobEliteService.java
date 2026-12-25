@@ -10,6 +10,7 @@ import org.bukkit.entity.Rabbit;
 import org.bukkit.inventory.EntityEquipment;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.trim.ArmorTrim;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.scoreboard.Scoreboard;
@@ -76,6 +77,16 @@ public final class MobEliteService {
 
         if (profile.particleAura() != null) {
             startParticleAura(entity, profile.particleAura());
+        } else if (specialLoot && config.isSpecialAuraEnabled() && !config.getSpecialAuraParticles().isEmpty()) {
+            var list = config.getSpecialAuraParticles();
+            var picked = list.get(ThreadLocalRandom.current().nextInt(list.size()));
+            startParticleAura(entity, new ParticleAuraConfig(
+                    picked,
+                    config.getSpecialAuraCount(),
+                    config.getSpecialAuraInterval(),
+                    config.getSpecialAuraRadiusXz(),
+                    config.getSpecialAuraRadiusY()
+            ));
         }
 
         if (config.isLogSpawns()) {
@@ -122,10 +133,11 @@ public final class MobEliteService {
             return 0;
         }
 
+        ArmorTrim sharedTrim = config.isSameTrimPerMob() ? gearGenerator.createRandomArmorTrim() : null;
         int count = 0;
         for (Map.Entry<EquipmentSlot, EquipmentSlotRule> entry : profile.equipment().entrySet()) {
             EquipmentSlot slot = entry.getKey();
-            ItemStack generated = gearGenerator.generateSlotItem(entry.getValue(), specialLoot);
+            ItemStack generated = gearGenerator.generateSlotItem(entry.getValue(), specialLoot, sharedTrim);
             if (generated != null) {
                 eq.setItem(slot, generated);
                 eq.setDropChance(slot, 0.0f);

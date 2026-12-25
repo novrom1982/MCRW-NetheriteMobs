@@ -16,6 +16,8 @@ import org.bukkit.event.entity.CreatureSpawnEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import ru.mcrealworld.netheritemobs.NetheriteMobsPlugin;
 import ru.mcrealworld.netheritemobs.model.*;
+import org.bukkit.inventory.meta.trim.TrimMaterial;
+import org.bukkit.inventory.meta.trim.TrimPattern;
 
 import java.io.File;
 import java.util.*;
@@ -56,6 +58,24 @@ public final class ConfigManager {
     private NamedTextColor specialLootGlowColor;
     private Set<Enchantment> excludedEnchants;
 
+    private final Registry<TrimPattern> trimPatternRegistry = RegistryAccess.registryAccess().getRegistry(RegistryKey.TRIM_PATTERN);
+    private final Registry<TrimMaterial> trimMaterialRegistry = RegistryAccess.registryAccess().getRegistry(RegistryKey.TRIM_MATERIAL);
+
+    private boolean specialAuraEnabled;
+    private int specialAuraCount;
+    private long specialAuraInterval;
+    private double specialAuraRadiusXz;
+    private double specialAuraRadiusY;
+    private List<Particle> specialAuraParticles = List.of();
+
+    private boolean armorTrimsEnabled;
+    private double armorTrimChance;
+    private double armorTrimSpecialChance;
+    private boolean sameTrimPerMob;
+    private List<TrimPattern> trimPatterns = List.of();
+    private List<TrimMaterial> trimMaterials = List.of();
+
+
     private final Map<String, EnchantPool> enchantPools = new HashMap<>();
     private final Map<String, MobProfile> mobProfiles = new LinkedHashMap<>();
 
@@ -94,6 +114,46 @@ public final class ConfigManager {
                 excludedEnchants.add(ench);
             }
         }
+
+        this.specialAuraEnabled = cfg.getBoolean("special-loot.particle-aura.enabled", true);
+        this.specialAuraCount = cfg.getInt("special-loot.particle-aura.count", 6);
+        this.specialAuraInterval = cfg.getLong("special-loot.particle-aura.interval-ticks", 10L);
+        this.specialAuraRadiusXz = cfg.getDouble("special-loot.particle-aura.radius-xz", 0.7);
+        this.specialAuraRadiusY = cfg.getDouble("special-loot.particle-aura.radius-y", 0.9);
+        List<Particle> auraList = new ArrayList<>();
+        for (String pName : cfg.getStringList("special-loot.particle-aura.particles")) {
+            try {
+                auraList.add(Particle.valueOf(pName.toUpperCase(Locale.ROOT)));
+            } catch (IllegalArgumentException ignored) {
+                plugin.getLogger().warning("Unknown special-loot particle: " + pName);
+            }
+        }
+        this.specialAuraParticles = List.copyOf(auraList);
+
+        this.armorTrimsEnabled = cfg.getBoolean("armor-trims.enabled", true);
+        this.armorTrimChance = cfg.getDouble("armor-trims.chance", 75.0);
+        this.armorTrimSpecialChance = cfg.getDouble("armor-trims.special-loot-chance", 100.0);
+        this.sameTrimPerMob = cfg.getBoolean("armor-trims.same-trim-per-mob", true);
+
+        List<TrimPattern> patterns = new ArrayList<>();
+        for (String keyRaw : cfg.getStringList("armor-trims.patterns")) {
+            NamespacedKey key = NamespacedKey.fromString(keyRaw.toLowerCase(Locale.ROOT));
+            if (key != null) {
+                TrimPattern p = trimPatternRegistry.get(key);
+                if (p != null) patterns.add(p);
+            }
+        }
+        this.trimPatterns = List.copyOf(patterns);
+
+        List<TrimMaterial> materials = new ArrayList<>();
+        for (String keyRaw : cfg.getStringList("armor-trims.materials")) {
+            NamespacedKey key = NamespacedKey.fromString(keyRaw.toLowerCase(Locale.ROOT));
+            if (key != null) {
+                TrimMaterial m = trimMaterialRegistry.get(key);
+                if (m != null) materials.add(m);
+            }
+        }
+        this.trimMaterials = List.copyOf(materials);
 
         loadEnchantmentPools(cfg.getConfigurationSection("enchantment-pools"));
         loadMobProfiles();
@@ -337,4 +397,16 @@ public final class ConfigManager {
     public EnchantPool getEnchantPool(String id) { return enchantPools.get(id); }
     public Map<String, MobProfile> getMobProfiles() { return Collections.unmodifiableMap(mobProfiles); }
     public MobProfile getMobProfile(String id) { return mobProfiles.get(id.toLowerCase(Locale.ROOT)); }
+    public boolean isSpecialAuraEnabled() { return specialAuraEnabled; }
+    public int getSpecialAuraCount() { return specialAuraCount; }
+    public long getSpecialAuraInterval() { return specialAuraInterval; }
+    public double getSpecialAuraRadiusXz() { return specialAuraRadiusXz; }
+    public double getSpecialAuraRadiusY() { return specialAuraRadiusY; }
+    public List<Particle> getSpecialAuraParticles() { return specialAuraParticles; }
+    public boolean isArmorTrimsEnabled() { return armorTrimsEnabled; }
+    public double getArmorTrimChance() { return armorTrimChance; }
+    public double getArmorTrimSpecialChance() { return armorTrimSpecialChance; }
+    public boolean isSameTrimPerMob() { return sameTrimPerMob; }
+    public List<TrimPattern> getTrimPatterns() { return trimPatterns; }
+    public List<TrimMaterial> getTrimMaterials() { return trimMaterials; }
 }
