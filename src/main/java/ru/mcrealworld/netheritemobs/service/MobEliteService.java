@@ -42,9 +42,88 @@ public final class MobEliteService {
     }
 
     public void transformMob(LivingEntity entity, MobProfile profile, boolean forceSpecialLoot) {
-        boolean specialLoot = forceSpecialLoot || (config.isSpecialLootEnabled()
-                && !profile.equipment().isEmpty()
-                && ThreadLocalRandom.current().nextDouble(100.0)  entry : profile.equipment().entrySet()) {
+        boolean specialLoot = forceSpecialLoot;
+        if (!specialLoot && config.isSpecialLootEnabled() && !profile.equipment().isEmpty()) {
+            double roll = ThreadLocalRandom.current().nextDouble(100.0);
+            if (roll < config.getSpecialLootChance()) {
+                specialLoot = true;
+            }
+        }
+
+        PersistentDataContainer pdc = entity.getPersistentDataContainer();
+        pdc.set(PROFILE_KEY, PersistentDataType.STRING, profile.id());
+        pdc.set(SPECIAL_LOOT_KEY, PersistentDataType.BYTE, (byte) (specialLoot ? 1 : 0));
+
+        if (profile.rabbitType() != null && entity instanceof Rabbit rabbit) {
+            rabbit.setRabbitType(profile.rabbitType());
+        }
+
+        applyAttributes(entity, profile);
+
+        if (profile.customName() != null && !profile.customName().isEmpty()) {
+            entity.customName(lang.parse(profile.customName()));
+            entity.setCustomNameVisible(profile.showNameAlways());
+        }
+
+        int equippedCount = equipMob(entity, profile, specialLoot);
+
+        NamedTextColor glow = specialLoot && config.getSpecialLootGlowColor() != null
+                ? config.getSpecialLootGlowColor()
+                : profile.glowColor();
+        if (glow != null) {
+            applyGlowColor(entity, glow);
+        }
+
+        if (profile.particleAura() != null) {
+            startParticleAura(entity, profile.particleAura());
+        }
+
+        if (config.isLogSpawns()) {
+            var loc = entity.getLocation();
+            plugin.getLogger().info(String.format(
+                    "Spawned elite '%s' (%s, specialLoot=%s, items=%d) at %s [%d, %d, %d]",
+                    profile.id(), entity.getType().name(), specialLoot, equippedCount,
+                    loc.getWorld().getName(), loc.getBlockX(), loc.getBlockY(), loc.getBlockZ()
+            ));
+        }
+    }
+    private void applyAttributes(LivingEntity entity, MobProfile profile) {
+        if (profile.health() != null) {
+            setAttribute(entity, Attribute.MAX_HEALTH, profile.health());
+            entity.setHealth(profile.health());
+        }
+        if (profile.damage() != null) {
+            setAttribute(entity, Attribute.ATTACK_DAMAGE, profile.damage());
+        }
+        if (profile.armor() != null) {
+            setAttribute(entity, Attribute.ARMOR, profile.armor());
+        }
+        if (profile.movementSpeed() != null) {
+            setAttribute(entity, Attribute.MOVEMENT_SPEED, profile.movementSpeed());
+        }
+        if (profile.knockbackResistance() != null) {
+            setAttribute(entity, Attribute.KNOCKBACK_RESISTANCE, profile.knockbackResistance());
+        }
+        if (profile.followRange() != null) {
+            setAttribute(entity, Attribute.FOLLOW_RANGE, profile.followRange());
+        }
+    }
+
+    private void setAttribute(LivingEntity entity, Attribute attribute, double value) {
+        AttributeInstance instance = entity.getAttribute(attribute);
+        if (instance != null) {
+            instance.setBaseValue(value);
+        }
+    }
+
+    private int equipMob(LivingEntity entity, MobProfile profile, boolean specialLoot) {
+        EntityEquipment eq = entity.getEquipment();
+        if (eq == null || profile.equipment().isEmpty()) {
+            return 0;
+        }
+
+        int count = 0;
+        for (Map.Entry<EquipmentSlot, EquipmentSlotRule> entry : profile.equipment().entrySet()) {
             EquipmentSlot slot = entry.getKey();
             ItemStack generated = gearGenerator.generateSlotItem(entry.getValue(), specialLoot);
             if (generated != null) {
