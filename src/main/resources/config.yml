@@ -33,16 +33,23 @@ settings:
 # Режим сверх-чар (Special Loot): редкий шанс спавна моба с чарами 5-8 уровня и строго без Починки
 special-loot:
   enabled: true
-  # Шанс (в %) среди уже заспавнившихся элитных мобов (5.0% от 5% = 0.25% от всех мобов)
   chance: 5.0
-  # Шанс выпадения одного сверхзачарованного предмета при убийстве такого моба (в %)
   drop-chance: 35.0
-  # Диапазон уровней сверх-чар (применяется ко всем чарам из пула, у которых max > 1)
   min-level: 5
   max-level: 8
-  # Визуальное свечение для моба со сверх-чарами (пусто или NONE - выкл, LIGHT_PURPLE / GOLD / AQUA)
-  glow-color: LIGHT_PURPLE
-  # Зачарования, которые НИКОГДА не попадут на вещи (ни в обычном, ни в special-loot режиме)
+  # Случайная аура частиц для мобов со сверх-чарами (видна только в прямой видимости, без X-Ray сквозь стены)
+  particle-aura:
+    enabled: true
+    count: 6
+    interval-ticks: 10
+    radius-xz: 0.7
+    radius-y: 0.9
+    particles:
+      - WITCH
+      - DRAGON_BREATH
+      - ENCHANT
+      - SOUL_FIRE_FLAME
+      - END_ROD
   excluded-enchants:
     - mending
 
@@ -162,3 +169,45 @@ enchantment-pools:
       luck_of_the_sea: { min: 1, max: 3, weight: 45 }
       lure: { min: 1, max: 3, weight: 45 }
       unbreaking: { min: 1, max: 3, weight: 35 }
+
+# Случайная кузнечная отделка (Armor Trim) на броне элитных мобов (сохраняется на выпадающих трофеях!)
+armor-trims:
+  enabled: true
+  # Шанс наложения отделки для обычных элитных мобов (в %)
+  chance: 75.0
+  # Шанс наложения отделки для special-loot мобов (в %)
+  special-loot-chance: 100.0
+  # Если true — вся броня на одном мобе получает один и тот же стиль отделки (выглядит как единый комплект)
+  # Если false — каждый элемент брони (шлем, кираса, поножи, ботинки) получает свою случайную отделку
+  same-trim-per-mob: true
+  patterns:
+    - sentry
+    - dune
+    - coast
+    - wild
+    - ward
+    - eye
+    - vex
+    - tide
+    - snout
+    - rib
+    - spire
+    - wayfinder
+    - raiser
+    - shaper
+    - host
+    - silence
+    - flow
+    - bolt
+  materials:
+    - quartz
+    - iron
+    - netherite
+    - redstone
+    - copper
+    - gold
+    - emerald
+    - diamond
+    - lapis
+    - amethyst
+    - resin
