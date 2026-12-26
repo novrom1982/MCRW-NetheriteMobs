@@ -1,6 +1,5 @@
 package ru.mcrealworld.netheritemobs.service;
 
-import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
@@ -12,8 +11,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.trim.ArmorTrim;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
-import org.bukkit.scoreboard.Scoreboard;
-import org.bukkit.scoreboard.Team;
 import ru.mcrealworld.netheritemobs.NetheriteMobsPlugin;
 import ru.mcrealworld.netheritemobs.config.ConfigManager;
 import ru.mcrealworld.netheritemobs.config.LangManager;
@@ -67,13 +64,6 @@ public final class MobEliteService {
         }
 
         int equippedCount = equipMob(entity, profile, specialLoot);
-
-        NamedTextColor glow = specialLoot && config.getSpecialLootGlowColor() != null
-                ? config.getSpecialLootGlowColor()
-                : profile.glowColor();
-        if (glow != null) {
-            applyGlowColor(entity, glow);
-        }
 
         if (profile.particleAura() != null) {
             startParticleAura(entity, profile.particleAura());

@@ -105,7 +105,6 @@ public final class ConfigManager {
         this.specialLootDropChance = cfg.getDouble("special-loot.drop-chance", 35.0);
         this.specialLootMinLevel = cfg.getInt("special-loot.min-level", 5);
         this.specialLootMaxLevel = cfg.getInt("special-loot.max-level", 8);
-        this.specialLootGlowColor = parseGlowColor(cfg.getString("special-loot.glow-color", "LIGHT_PURPLE"));
 
         this.excludedEnchants = new HashSet<>();
         for (String key : cfg.getStringList("special-loot.excluded-enchants")) {
@@ -250,7 +249,6 @@ public final class ConfigManager {
 
         String customName = cfg.getString("custom-name", "");
         boolean showNameAlways = cfg.getBoolean("show-name-always", false);
-        NamedTextColor glowColor = parseGlowColor(cfg.getString("glow-color", "NONE"));
 
         ParticleAuraConfig aura = null;
         if (cfg.isConfigurationSection("particle-aura")) {
@@ -290,7 +288,7 @@ public final class ConfigManager {
 
         return new MobProfile(
                 id, enabled, entityType, spawnChance, Set.copyOf(worlds), Set.copyOf(reasons),
-                reqMainhand, rabbitType, customName, showNameAlways, glowColor, aura,
+                reqMainhand, rabbitType, customName, showNameAlways, aura,
                 health, damage, armor, speed, kbRes, follow,
                 Map.copyOf(equipment), singleItemDropChance, List.copyOf(specialDrops)
         );
@@ -366,13 +364,6 @@ public final class ConfigManager {
         return set;
     }
 
-    private NamedTextColor parseGlowColor(String raw) {
-        if (raw == null || raw.isBlank() || raw.equalsIgnoreCase("NONE")) {
-            return null;
-        }
-        return NamedTextColor.NAMES.value(raw.toLowerCase(Locale.ROOT));
-    }
-
     private Enchantment resolveEnchantment(String raw) {
         NamespacedKey key = NamespacedKey.fromString(raw.toLowerCase(Locale.ROOT));
         if (key == null) return null;
@@ -392,7 +383,6 @@ public final class ConfigManager {
     public double getSpecialLootDropChance() { return specialLootDropChance; }
     public int getSpecialLootMinLevel() { return specialLootMinLevel; }
     public int getSpecialLootMaxLevel() { return specialLootMaxLevel; }
-    public NamedTextColor getSpecialLootGlowColor() { return specialLootGlowColor; }
     public Set<Enchantment> getExcludedEnchants() { return excludedEnchants; }
     public EnchantPool getEnchantPool(String id) { return enchantPools.get(id); }
     public Map<String, MobProfile> getMobProfiles() { return Collections.unmodifiableMap(mobProfiles); }

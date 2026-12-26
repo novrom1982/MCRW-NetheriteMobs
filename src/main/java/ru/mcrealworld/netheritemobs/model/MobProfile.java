@@ -1,6 +1,5 @@
 package ru.mcrealworld.netheritemobs.model;
 
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Rabbit;
@@ -22,7 +21,6 @@ public record MobProfile(
         Rabbit.Type rabbitType,
         String customName,
         boolean showNameAlways,
-        NamedTextColor glowColor,
         ParticleAuraConfig particleAura,
         Double health,
         Double damage,
