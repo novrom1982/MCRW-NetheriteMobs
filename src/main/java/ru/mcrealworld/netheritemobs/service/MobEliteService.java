@@ -65,13 +65,6 @@ public final class MobEliteService {
 
         int equippedCount = equipMob(entity, profile, specialLoot);
 
-        NamedTextColor glow = specialLoot && config.getSpecialLootGlowColor() != null
-                ? config.getSpecialLootGlowColor()
-                : profile.glowColor();
-        if (glow != null) {
-            applyGlowColor(entity, glow);
-        }
-
         if (profile.particleAura() != null) {
             startParticleAura(entity, profile.particleAura());
         } else if (specialLoot && config.isSpecialAuraEnabled() && !config.getSpecialAuraParticles().isEmpty()) {
