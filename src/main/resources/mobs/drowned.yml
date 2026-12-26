@@ -7,8 +7,6 @@ worlds:
 
 custom-name: "<gold><bold>⚡ <aqua><bold>Посейдон</bold></aqua> ⚡</gold></bold>"
 show-name-always: true
-# Визуальное свечение контура (AQUA — максимально близко к эффекту заряженного крипера)
-glow-color: AQUA
 
 # Аура частиц вокруг моба
 particle-aura:
