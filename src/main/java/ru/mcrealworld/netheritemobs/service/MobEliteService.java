@@ -1,6 +1,5 @@
 package ru.mcrealworld.netheritemobs.service;
 
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
@@ -147,18 +146,6 @@ public final class MobEliteService {
         }
         entity.setCanPickupItems(false);
         return count;
-    }
-
-    private void applyGlowColor(LivingEntity entity, NamedTextColor color) {
-        entity.setGlowing(true);
-        Scoreboard mainScoreboard = Bukkit.getScoreboardManager().getMainScoreboard();
-        String teamName = "mcrw_nm_" + color.toString();
-        Team team = mainScoreboard.getTeam(teamName);
-        if (team == null) {
-            team = mainScoreboard.registerNewTeam(teamName);
-            team.color(color);
-        }
-        team.addEntity(entity);
     }
 
     private void startParticleAura(LivingEntity entity, ParticleAuraConfig aura) {
