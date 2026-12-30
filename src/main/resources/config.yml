@@ -161,20 +161,22 @@ enchantment-pools:
       riptide: { min: 1, max: 3, weight: 15 }
       unbreaking: { min: 1, max: 3, weight: 35 }
 
-  fishing_rod:
+  crossbow:
     min-enchants: 1
-    max-enchants: 2
+    max-enchants: 3
     enchants:
-      luck_of_the_sea: { min: 1, max: 3, weight: 45 }
-      lure: { min: 1, max: 3, weight: 45 }
+      quick_charge: { min: 1, max: 3, weight: 45 }
+      multishot: { min: 1, max: 1, weight: 30 }
+      piercing: { min: 1, max: 4, weight: 35 }
       unbreaking: { min: 1, max: 3, weight: 35 }
+
 
 # Случайная кузнечная отделка (Armor Trim) на броне элитных мобов (сохраняется на выпадающих трофеях!)
 armor-trims:
   enabled: true
-  # Шанс наложения отделки для обычных элитных мобов (в %)
-  chance: 75.0
-  # Шанс наложения отделки для special-loot мобов (в %)
+  # Шанс наложения отделки для обычных мобов (в %)
+  chance: 0.0
+  # Шанс наложения отделки для элитных мобов (в %)
   special-loot-chance: 100.0
   # Если true — вся броня на одном мобе получает один и тот же стиль отделки (выглядит как единый комплект)
   # Если false — каждый элемент брони (шлем, кираса, поножи, ботинки) получает свою случайную отделку

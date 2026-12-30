@@ -1,0 +1,28 @@
+enabled: true
+entity-type: VINDICATOR
+spawn-chance: 0.0
+disable-drops: true
+worlds:
+  - world
+  - oopsland
+
+custom-name: "<dark_red>Старший коллектор-вышибала</dark_red>"
+show-name-always: true
+
+attributes:
+  health: 44.0
+  damage: 9.5
+  armor: 14.0
+  movement-speed: 0.40
+  knockback-resistance: 0.6
+  follow-range: 48.0
+
+equipment:
+  mainhand:
+    chance: 100.0
+    enchant-chance: 100.0
+    items:
+      - { material: NETHERITE_AXE, pool: axe, weight: 100 }
+
+drop:
+  single-item-chance: 0.0

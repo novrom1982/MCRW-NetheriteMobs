@@ -15,6 +15,7 @@ public record MobProfile(
         boolean enabled,
         EntityType entityType,
         double spawnChance,
+        boolean disableDrops,
         Set<String> worlds,
         Set<CreatureSpawnEvent.SpawnReason> spawnReasons,
         Material requireEnchantedMainhand,

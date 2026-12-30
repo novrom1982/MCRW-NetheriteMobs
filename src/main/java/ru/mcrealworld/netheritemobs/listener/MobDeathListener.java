@@ -58,6 +58,13 @@ public final class MobDeathListener implements Listener {
         MobProfile profile = config.getMobProfile(profileId);
         if (profile == null) return;
 
+        if (profile.disableDrops()) {
+            event.getDrops().clear();
+            event.setDroppedExp(0);
+            return;
+        }
+
+
         boolean specialLoot = pdc.getOrDefault(MobEliteService.SPECIAL_LOOT_KEY, PersistentDataType.BYTE, (byte) 0) == 1;
 
         if (config.getExpMultiplier() > 1.0 && event.getDroppedExp() > 0) {

@@ -1,0 +1,21 @@
+enabled: true
+entity-type: WITCH
+spawn-chance: 0.0
+disable-drops: true
+worlds:
+  - world
+  - oopsland
+
+custom-name: "<dark_purple>Ведьма-коллектор</dark_purple>"
+show-name-always: true
+
+attributes:
+  health: 38.0
+  damage: 4.0
+  armor: 10.0
+  movement-speed: 0.33
+  knockback-resistance: 0.4
+  follow-range: 48.0
+
+drop:
+  single-item-chance: 0.0

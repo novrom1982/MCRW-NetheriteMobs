@@ -1,0 +1,21 @@
+enabled: true
+entity-type: RAVAGER
+spawn-chance: 0.0
+disable-drops: true
+worlds:
+  - world
+  - oopsland
+
+custom-name: "<dark_red><bold>Каратель банка</bold></dark_red>"
+show-name-always: true
+
+attributes:
+  health: 120.0
+  damage: 14.0
+  armor: 14.0
+  movement-speed: 0.36
+  knockback-resistance: 0.9
+  follow-range: 48.0
+
+drop:
+  single-item-chance: 0.0

@@ -1,0 +1,28 @@
+enabled: true
+entity-type: PILLAGER
+spawn-chance: 0.0
+disable-drops: true
+worlds:
+  - world
+  - oopsland
+
+custom-name: "<red>Коллектор-стрелок</red>"
+show-name-always: true
+
+attributes:
+  health: 28.0
+  damage: 5.0
+  armor: 4.0
+  movement-speed: 0.36
+  knockback-resistance: 0.2
+  follow-range: 40.0
+
+equipment:
+  mainhand:
+    chance: 100.0
+    enchant-chance: 75.0
+    items:
+      - { material: CROSSBOW, pool: crossbow, weight: 100 }
+
+drop:
+  single-item-chance: 0.0

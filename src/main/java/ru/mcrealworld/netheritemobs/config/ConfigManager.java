@@ -222,6 +222,7 @@ public final class ConfigManager {
         }
 
         double spawnChance = cfg.getDouble("spawn-chance", 5.0);
+        boolean disableDrops = cfg.getBoolean("disable-drops", false);
         Set<String> worlds = new HashSet<>();
         for (String w : cfg.getStringList("worlds")) {
             worlds.add(w.toLowerCase(Locale.ROOT));
@@ -287,7 +288,7 @@ public final class ConfigManager {
         List<SpecialDropRule> specialDrops = parseSpecialDrops(id, cfg.getConfigurationSection("special-drops"));
 
         return new MobProfile(
-                id, enabled, entityType, spawnChance, Set.copyOf(worlds), Set.copyOf(reasons),
+                id, enabled, entityType, spawnChance, disableDrops, Set.copyOf(worlds), Set.copyOf(reasons),
                 reqMainhand, rabbitType, customName, showNameAlways, aura,
                 health, damage, armor, speed, kbRes, follow,
                 Map.copyOf(equipment), singleItemDropChance, List.copyOf(specialDrops)
